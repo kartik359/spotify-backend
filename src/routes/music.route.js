@@ -1,0 +1,13 @@
+const express=require('express')
+const { createMusic, createAlbum, getAllMusic, getAllAlbum, getalbumById } = require('../controller/music.controller')
+const multer=require('multer')
+const authArtist=require('../middlewares/auth.middleware')
+const checkUser=require("../middlewares/user.middleware")
+const upload=multer({storage:multer.memoryStorage()})
+const router=express.Router()
+router.post('/upload',authArtist,upload.single('music'),createMusic)
+router.post('/album',authArtist,createAlbum)
+router.get('/',checkUser,getAllMusic)
+router.get('/album',checkUser,getAllAlbum)
+router.get('/album/:albumId',checkUser,getalbumById)
+module.exports=router
